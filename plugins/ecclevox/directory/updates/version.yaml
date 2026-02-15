@@ -1,0 +1,6 @@
+v1.0.1: First version of Directory
+v1.0.2:
+  - Adding DB tables
+  - create_addresses_table.php
+  - create_churches_table.php
+

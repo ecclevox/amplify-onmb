@@ -1,0 +1,88 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li><a href="<?= Backend::url('ecclevox/events/events') ?>">Events</a></li>
+        <li><?= e($this->pageTitle) ?></li>
+    <?php if(isset($this->vars['formModel'])): ?>
+    <li class="breadcrumb-item"><a href="/event/<?= $this->vars['formModel']->slug ?>" target="_blank">View On Website</a></li>
+    <?php endif; ?>
+</ul>
+<?php Block::endPut() ?>
+
+<?php if (!$this->fatalError): ?>
+
+    <?= Form::open(['class' => 'layout']) ?>
+
+        <div class="layout-row">
+            <?= $this->formRender() ?>
+        </div>
+
+        <div class="form-buttons">
+            <div class="loading-indicator-container">
+                <button
+                    type="submit"
+                    data-request="onSave"
+                    data-browser-validate
+                    data-request-data="redirect:0"
+                    data-hotkey="ctrl+s, cmd+s"
+                    data-load-indicator="Saving Event..."
+                    class="btn btn-primary">
+                    <u>S</u>ave
+                </button>
+                <button
+                    type="button"
+                    data-request="onSave"
+                    data-browser-validate
+                    data-request-data="close:1"
+                    data-hotkey="ctrl+enter, cmd+enter"
+                    data-load-indicator="Saving Event..."
+                    class="btn btn-default">
+                    Save and Close
+                </button>
+<?php if(isset($this->vars['formModel'])): ?>
+                <span class="btn-text me-5">
+                <a href="/event/<?= $this->vars['formModel']->slug ?>" target="_blank">View On Website</a>
+                </span>
+
+                <?php if( $this->vars['formModel']->registration && count($this->vars['formModel']->registrations) ): ?>
+                <button
+                        type="button"
+                        data-request="onExportRegistrations"
+                        data-request-download="Registrations.csv"
+                        data-hotkey="ctrl+g, cmd+g"
+                        data-load-indicator="Exporting..."
+                        class="btn btn-secondary">
+                    Download Registrations
+                </button>
+                <button
+                        type="button"
+                        data-request="onExportTickets"
+                        data-request-download="Tickets.csv"
+                        data-hotkey="ctrl+t, cmd+t"
+                        data-load-indicator="Exporting..."
+                        class="btn btn-secondary">
+                    Download Tickets
+                </button>
+                <?php endif; ?>
+<?php endif; ?>
+                <button
+                    type="button"
+                    class="oc-icon-trash-o btn-icon danger pull-right"
+                    data-request="onDelete"
+                    data-load-indicator="Deleting Event..."
+                    data-request-confirm="Delete this event?">
+                </button>
+                <span class="btn-text">
+                    or <a href="<?= Backend::url('ecclevox/events/events') ?>">Cancel</a>
+                </span>
+
+            </div>
+        </div>
+
+    <?= Form::close() ?>
+
+<?php else: ?>
+
+    <p class="flash-message static error"><?= e($this->fatalError) ?></p>
+    <p><a href="<?= Backend::url('ecclevox/events/events') ?>" class="btn btn-default">Return to events list</a></p>
+
+<?php endif ?>

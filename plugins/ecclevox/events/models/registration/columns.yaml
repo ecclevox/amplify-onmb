@@ -1,0 +1,27 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+export:
+    useList: true
+
+columns:
+    first_name:
+        label: First Name
+
+    last_name:
+        label: Last Name
+
+    email:
+        label: Email
+
+    payment_total:
+        label: Amount
+
+    created_at:
+        label: Registered On
+        type: datetime
+
+
+    payment_status:
+        label: Payment Status
+

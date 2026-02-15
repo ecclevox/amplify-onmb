@@ -1,0 +1,61 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    name:
+        label: Church Name
+        span: left
+        type: text
+        required: true
+
+    short:
+        label: Short Name
+        span: right
+        type: text
+
+    slug:
+        label: Slug
+        span: right
+        type: text
+        disabled: true
+        hidden: true
+
+    url:
+        label: Website
+        span: left
+        type: text
+
+    addresses_heading:
+        type: text
+        default: Where We Meet
+        label: Address Heading
+        span: left
+
+    addresses:
+        label: Address(es)
+        span: left
+        type: relation
+
+    photo:
+        label: Church Photo
+        span: right
+        type: fileupload
+        mode: image
+
+    logo:
+        label: Logo
+        span: right
+        type: fileupload
+        mode: image
+
+    photo_people:
+        label: People Photo
+        span: right
+        type: fileupload
+        mode: image
+
+    intro:
+        label: Description
+        span: left
+        type: richeditor

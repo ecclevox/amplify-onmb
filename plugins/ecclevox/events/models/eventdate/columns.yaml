@@ -1,0 +1,16 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    label:
+        label: Label
+
+    date:
+        label: Date
+        type: datetime
+        format: M d
+        useTimezone: false
+
+    time:
+        label: Time

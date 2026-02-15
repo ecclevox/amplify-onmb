@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Event
+
+# Model Form Field configuration
+form: $/ecclevox/events/models/event/fields.yaml
+
+# Model Class name
+modelClass: Ecclevox\Events\Models\Event
+
+# Default redirect location
+defaultRedirect: ecclevox/events/events
+
+# Create page
+create:
+    title: Create Event
+    redirect: ecclevox/events/events/update/:id
+    redirectClose: ecclevox/events/events
+
+# Update page
+update:
+    title: Edit Event
+    redirect: ecclevox/events/events
+    redirectClose: ecclevox/events/events
+
+# Preview page
+preview:
+    title: Preview Event

@@ -1,0 +1,538 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    title:
+        label: Title
+        type: text
+        span: left
+
+    cover:
+        label: Image
+        type: mediafinder
+        mode: image
+        span: right
+
+    teaser:
+        label: Teaser
+        type: textarea
+        span: left
+
+    featured:
+        label: Featured
+        type: switch
+        span: right
+
+    enabled:
+        label: Show on website
+        type: switch
+        span: right
+
+    #    expiry_days:
+    #        label: Remove from website this many days after event
+    #        type: number
+    #        span: right
+    #        default: 1
+    #    linger:
+
+    location_name:
+        label: Location Name
+        type: text
+        span: left
+
+    location_address:
+        label: Address
+        type: text
+        span: left
+
+    ministries:
+        label: Ministry
+        type: relation
+        nameFrom: title
+        span: right
+
+    tags:
+        label: Tag(s)
+        type: relation
+        span: right
+
+
+    #    has_webpage:
+    #        label: Has Page on Website?
+    #        span: left
+    #        type: switch
+    #        default: on
+
+    slug:
+        label: URL
+        span: left
+        type: text
+        trigger:
+            action: show
+            field: has_webpage
+            condition: checked
+
+
+tabs:
+    stretch: true
+    defaultTab: Details
+
+    fields:
+
+        website:
+            tab: Details
+            label: Event Website
+            span: right
+            type: text
+
+        description:
+            tab: Details
+            label: Description
+            type: richeditor
+            span: left
+
+        series_option:
+            tab: Details
+            label: Date Options
+            type: balloon-selector
+            default: single
+            options:
+                single: One Date/Time
+                span: Event Schedule Spans Multiple Dates/Times
+                select: Choose One Date/Time to Attend
+                multiple: Choose One or More Dates/Times to Attend
+
+        list_date:
+            tab: Details
+            label: Event Date
+            span: left
+            type: datepicker
+            mode: date
+            format: Y-m-d
+            trigger:
+                action: show
+                field: series_option
+                condition: value[single][span]
+
+        list_end_date:
+            tab: Details
+            label: (Until This Date)
+            span: right
+            type: datepicker
+            mode: date
+            format: Y-m-d
+            trigger:
+                action: show
+                field: series_option
+                condition: value[single][span]
+
+        more_dates:
+            tab: Details
+            label: Additional Date/Time(s)
+            span: right
+            type: repeater
+            trigger:
+                action: show
+                field: series_option
+                condition: value[span]
+            form:
+                fields:
+                    date:
+                        label: Date
+                        span: left
+                        type: datepicker
+                        mode: date
+                        format: Y-m-d
+
+                    label:
+                        label: Title for this date/time
+                        span: right
+                        type: text
+
+                    start_time:
+                        label: Start Time
+                        span: left
+                        type: datepicker
+                        mode: time
+                        format: H:ia
+
+                    end_time:
+                        label: End Time
+                        span: right
+                        type: datepicker
+                        mode: time
+                        format: H:ia
+
+        list_time:
+            tab: Details
+            label: Start Time
+            span: left
+            type: datepicker
+            mode: time
+            format: H:ia
+            trigger:
+                action: show
+                field: series_option
+                condition: value[single][span]
+
+
+
+        list_end_time:
+            tab: Details
+            label: End Time
+            span: left
+            type: datepicker
+            mode: time
+            format: H:ia
+            trigger:
+                action: show
+                field: series_option
+                condition: value[single][span]
+
+
+        #        list_end_date:
+        #            tab: Details
+        #            label: End Date
+        #            span: left
+        #            type: datepicker
+        #            mode: date
+        #            format: Y-m-d
+
+        event_dates:
+            tab: Details
+            label: Event Dates/Times
+            type: relation
+            trigger:
+                action: show
+                field: series_option
+                condition: value[select][multiple]
+
+        registration:
+            tab: Registration
+            label: Amplify Registration
+            type: switch
+            span: left
+
+
+
+        registration_start:
+            tab: Registration
+            label: Registration Begins
+            type: datepicker
+            span: left
+            mode: date
+            format: Y-m-d
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        registration_end:
+            tab: Registration
+            label: Registration Ends
+            type: datepicker
+            span: right
+            mode: date
+            format: Y-m-d
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        #        registration_multiple:
+        #            tab: Registration
+        #            span: left
+        #            type: switch
+        #            label: Allow One Registration for Multiple People?
+        #            default: unchecked
+        #            trigger:
+        #                action: show
+        #                field: registration
+        #                condition: checked
+
+        #        registration_multiple_limit:
+        #            tab: Registration
+        #            span: right
+        #            type: number
+        #            label: How Many Guests can One Registrant Bring?
+        #            default: 1
+        #            trigger:
+        #                action: show
+        #                field: registration_multiple
+        #                condition: checked
+
+        capacity:
+            tab: Registration
+            label: Event Capacity
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        ticket_types:
+            tab: Registration
+            type: relation
+            label: Ticket Options
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        registration_form:
+            tab: Registration
+            type: relation
+            label: Registration Form
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        ticket_button:
+            tab: Registration
+            type: text
+            span: left
+            value: "Purchase Tickets"
+            label: Registration Button
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        section_narrow:
+            tab: Content
+            label: Use Narrow Container for Section Content
+            type: switch
+            default: unchecked
+            span: left
+
+        section_hcenter:
+            tab: Content
+            label: Center Section Titles
+            type: switch
+            default: unchecked
+            span: right
+
+        sections:
+            tab: Content
+            label: Sections
+            type: repeater
+            titleFrom: title_when_collapsed
+            form:
+                fields:
+                    title:
+                        label: Title
+                        type: text
+                        span: left
+
+                    thumbnail:
+                        label: Image
+                        type: mediafinder
+                        mode: image
+                        span: right
+
+                    content:
+                        type: richeditor
+
+                    downloads:
+                        type: repeater
+                        label: Download(s)
+                        span: left
+                        titleFrom: pdf_when_collapsed
+                        form:
+                            fields:
+                                label:
+                                    label: Download Title
+                                    span: left
+                                    type: text
+                                subtitle:
+                                    label: Subtitle
+                                    span: right
+                                    type: text
+                                pdf:
+                                    label: Download Document
+                                    span: left
+                                    type: mediafinder
+                                    mode: file
+                                link:
+                                    label: External Link
+                                    span: right
+                                    type: text
+
+                    #                            thumb:
+                    #                                label: Thumbnail
+                    #                                span: right
+                    #                                type: fileupload
+                    #                                mode: image
+
+
+
+                    highlights:
+                        type: repeater
+                        label: Highlight(s)
+                        #                    span: left
+                        titleFrom: title_when_collapsed
+                        form:
+                            fields:
+                                title:
+                                    label: Name
+                                    type: text
+                                    span: left
+
+                                photo:
+                                    label: Photo
+                                    type: mediafinder
+                                    mode: image
+                                    span: right
+
+                                intro:
+                                    label: Brief
+                                    type: richeditor
+                                    span: left
+
+                                embed:
+                                    label: Embed
+                                    span: right
+                                    type: textarea
+
+
+                                link:
+                                    label: URL
+                                    span: left
+                                    type: text
+
+                                linktext:
+                                    span: right
+                                    label: Button Text
+                                    type: text
+
+                                contact:
+                                    span: left
+                                    label: Contact Name
+                                    type: text
+
+                                email:
+                                    span: right
+                                    label: Contact Email
+                                    type: text
+
+        afterregistration:
+            tab: Attendee Info
+            label: After Registration Web Page
+            type: repeater
+            titleFrom: title_when_collapsed
+            form:
+                fields:
+                    title:
+                        label: Title
+                        type: text
+                        span: left
+
+                    thumbnail:
+                        label: Image
+                        type: mediafinder
+                        mode: image
+                        span: right
+
+                    content:
+                        type: richeditor
+
+                    downloads:
+                        type: repeater
+                        label: Download(s)
+                        span: left
+                        titleFrom: pdf_when_collapsed
+                        form:
+                            fields:
+                                label:
+                                    label: Download Title
+                                    span: left
+                                    type: text
+                                subtitle:
+                                    label: Subtitle
+                                    span: right
+                                    type: text
+                                pdf:
+                                    label: Download Document
+                                    span: left
+                                    type: mediafinder
+                                    mode: file
+                                link:
+                                    label: External Link
+                                    span: right
+                                    type: text
+
+                    highlights:
+                        type: repeater
+                        label: Highlight(s)
+                        #                    span: left
+                        titleFrom: title_when_collapsed
+                        form:
+                            fields:
+                                title:
+                                    label: Name
+                                    type: text
+                                    span: left
+
+                                photo:
+                                    label: Photo
+                                    type: mediafinder
+                                    mode: image
+                                    span: right
+
+                                intro:
+                                    label: Brief
+                                    type: richeditor
+                                    span: left
+
+                                embed:
+                                    label: Embed
+                                    span: right
+                                    type: textarea
+
+
+                                link:
+                                    label: URL
+                                    span: left
+                                    type: text
+
+                                linktext:
+                                    span: right
+                                    label: Button Text
+                                    type: text
+
+                                contact:
+                                    span: left
+                                    label: Contact Name
+                                    type: text
+
+                                email:
+                                    span: right
+                                    label: Contact Email
+                                    type: text
+
+
+        afteremail:
+            tab: Attendee Info
+            label: After Registration Email
+            type: richeditor
+
+        registrations:
+            tab: Registrations
+            #            label: Registrations
+            type: relation
+            trigger:
+                action: show
+                field: registration
+                condition: checked
+
+        attendees:
+            tab: Tickets
+            label: Tickets
+            type: relation
+            trigger:
+                action: show
+                field: registration
+                condition: checked

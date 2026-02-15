@@ -1,0 +1,15 @@
+scopes:
+  event:
+    label: Event
+    type: dropdown
+    modelClass: Ecclevox\Events\Models\Ticket
+    options: getEventOptions
+    conditions: event_id = :value
+
+  type:
+    label: Ticket Option
+    type: group
+    modelClass: Ecclevox\Events\Models\Ticket
+    options: getTypeOptions
+    conditions: ticket_type_id in (:value)
+    dependsOn: event

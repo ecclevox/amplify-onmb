@@ -1,0 +1,161 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    name:
+        label: Registration Form Name
+        required: true
+        type: text
+        span: left
+
+    single_name_option:
+        label: Registered Names
+        type: dropdown
+        span: right
+        default: simple
+        options:
+            one: One Name Field
+            simple: First and Last
+            formal: Formal
+
+    #    every_name_option:
+    #        label: Guests' Name
+    #        type: dropdown
+    #        span: right
+    #        default: simple
+    #        options:
+    #            no: None
+    #            one: One Name Field
+    #            simple: First and Last
+    #            formal: Formal
+
+    single_address:
+        label: Address?
+        type: dropdown
+        span: left
+        default: no
+        options:
+            no: None
+            optional: Optional
+            required: Required
+
+    #    every_address:
+    #        label: Guests' Address
+    #        type: dropdown
+    #        span: right
+    #        default: no
+    #        options:
+    #            no: None
+    #            optional: Optional
+    #            required: Required
+
+    single_phone:
+        label: Phone Number?
+        type: dropdown
+        span: right
+        default: no
+        options:
+            no: None
+            optional: Optional
+            required: Required
+
+    #    every_phone:
+    #        label: Guests' Phone Number
+    #        type: dropdown
+    #        span: right
+    #        default: no
+    #        options:
+    #            no: None
+    #            optional: Optional
+    #            required: Required
+
+    single_fields:
+        label: Additional Questions (For Each Guest)
+        type: repeater
+        form:
+            fields:
+                question:
+                    label: Question
+                    type: text
+                    span: left
+                    required: true
+
+                required:
+                    label: Required?
+                    type: switch
+                    span: right
+                    default: unchecked
+
+                dropdown:
+                    label: Pick from a List?
+                    type: switch
+                    span: right
+                    default: unchecked
+
+                multiple:
+                    label: Allow multiple choices?
+                    type: switch
+                    span: right
+                    default: unchecked
+                    trigger:
+                        action: show
+                        field: dropdown
+                        condition: checked
+
+                answers:
+                    label: Answer Choices
+                    type: repeater
+                    trigger:
+                        action: show
+                        field: dropdown
+                        condition: checked
+                    form:
+                        fields:
+                            option:
+                                label: Choice
+                                type: text
+                                span: left
+
+#                            value:
+#                                label: Value (optional)
+#                                type: number
+#                                span: right
+
+#
+#    every_fields:
+#        label: Additional Questions (For Every Guest)
+#        type: repeater
+#        form:
+#            fields:
+#                question:
+#                    label: Question
+#                    type: text
+#                    span: left
+#                    required: true
+#
+#                dropdown:
+#                    label: Pick from a List?
+#                    type: switch
+#                    span: right
+#                    default: unchecked
+#
+#                answers:
+#                    label: Answer Choices
+#                    type: repeater
+#                    trigger:
+#                        action: show
+#                        field: dropdown
+#                        condition: checked
+#                    form:
+#                        fields:
+#                            option:
+#                                label: Choice
+#                                type: text
+#                                span: left
+#
+#                            value:
+#                                label: Value (optional)
+#                                type: number
+#                                span: right
+

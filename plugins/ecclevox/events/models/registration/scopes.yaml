@@ -1,0 +1,7 @@
+scopes:
+  event:
+    label: Event
+    type: dropdown
+    modelClass: Ecclevox\Events\Models\Ticket
+    options: getEventOptions
+    conditions: event_id = :value

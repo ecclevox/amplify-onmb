@@ -1,0 +1,12 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    address1:
+        Label: Address
+        sortable: false
+
+    city:
+        Label: City
+        sortable: false

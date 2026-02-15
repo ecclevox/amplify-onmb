@@ -1,0 +1,100 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+
+    event:
+        type: dropdown
+        label: Event
+        span: left
+
+    type:
+        type: dropdown
+        label: Ticket Option
+        span: left
+        dependsOn: event
+
+    status:
+        type: dropdown
+        label: Status
+        span: right
+
+    #    price:
+    #        type: number
+    #        label: Ticket Price
+    #        span: right
+
+    name_first:
+        label: First Name
+        span: left
+        type: text
+        required: true
+
+    name_last:
+        label: Last Name
+        span: right
+        type: text
+        required: true
+
+    email:
+        type: email
+        span: left
+        required: true
+        label: Email Address
+
+    phone:
+        type: text
+        span: right
+        label: Phone Number
+
+
+    #    notes:
+    #        type: textarea
+    #        label: Notes
+
+
+    address1:
+        type: text
+        span: left
+        label: Address
+
+    address2:
+        type: text
+        span: right
+        label: Address (Line 2)
+
+    city:
+        type: text
+        span: left
+        label: City
+
+    #    province:
+    #        type: text
+    #        span: right
+
+    postal:
+        type: text
+        span: right
+        label: Postal Code
+
+
+
+
+    updated_at:
+        label: Purchase Date
+        span: left
+        disabled: true
+
+    id:
+        label: Ticket ID
+        disabled: true
+        span: right
+
+    registration:
+        label: Ticket Info
+        type: jsonviewer_widget
+        collapsed: false
+        root_collapsable: false
+        with_quotes: false
+        with_links: false

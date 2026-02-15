@@ -1,0 +1,23 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    name_first:
+        label: First Name
+        type: text
+    name_last:
+        label: Last Name
+        type: text
+
+    type[name]:
+        label: Type
+        type: text
+
+    updated_at:
+        label: Ordered
+
+    status:
+        label: Status
+        type: text
+

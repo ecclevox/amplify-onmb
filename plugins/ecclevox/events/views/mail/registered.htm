@@ -1,0 +1,39 @@
+subject = "Your registration is confirmed"
+layout = "system"
+==
+Hi {{ name }},
+
+{{ afterRegistrationInfo|striptags }}
+
+The event details and your registration records can be viewed on this link:
+{{ registrationLink }}
+
+
+==
+<p>
+    Hi {{ name }},
+</p>
+
+{{ afterRegistrationInfo|raw }}
+
+<table class="action" align="center" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center">
+            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td align="center">
+                        <table border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td>
+                                    <a href="{{ registrationLink }}" class="button button-primary" target="_blank">
+                                        Registration Details
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

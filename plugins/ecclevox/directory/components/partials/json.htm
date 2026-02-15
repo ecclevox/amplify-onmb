@@ -1,0 +1,13 @@
+<script type="application/json" id="churchdirectorydata">
+[
+{% for church in __SELF__.mappable %}
+  {
+    "name": "{{ church.name }}",
+    "lat": {{ church.lat }},
+    "long": {{ church.long }},
+    "address": "{{ church.address.oneline }}",
+    "website": "{{ church.url }}"
+  }{% if not loop.last %},{% endif %}
+{% endfor %}
+]
+</script>

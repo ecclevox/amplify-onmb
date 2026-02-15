@@ -1,0 +1,20 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    title:
+        label: Title
+
+    list_date:
+        label: Date
+        type: date
+
+    featured:
+        label: Featured
+        type: switch
+
+    tags:
+        label: Tags
+        relation: tags
+        select: tag

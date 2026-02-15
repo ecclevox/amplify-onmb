@@ -1,0 +1,5 @@
+export:
+  title: Export Tickets
+  useList: true
+  modelClass: Ecclevox\Events\Models\TicketExport
+  list: $/ecclevox/events/models/ticket/columns.yaml

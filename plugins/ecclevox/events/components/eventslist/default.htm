@@ -1,0 +1,29 @@
+{% if __SELF__.events is not empty %}
+    {% if needsContainer %}
+        <section class="events-tease">
+        <div class="container">
+        <h2>Upcoming Events</h2>
+    {% endif %}
+
+    {% for event in __SELF__.events %}  {% if event.enabled %}
+        <a id="eventLink{{ event.id }}" href="{{ 'events/event'|page({slug: event.slug}) }}" class="events-tease-event row">
+            <div class="col-12 col-md-5 col-xl-4">
+                <div class="event-date">{{  event.list_date|date('M d, Y') }}</div>
+
+                <img src="{{  event.cover|media|resize(700, 392, {mode: 'crop'}) }}" class="img-fluid" />
+            </div>
+            <div class="col-12 col-md-6 col-xl-7 offset-md-1 d-flex flex-column justify-content-center">
+                <div>
+                    <h3>{{  event.title }}</h3>
+                    <div class="event-teaser">{{ event.teaser|raw }}</div>
+                </div>
+            </div>
+        </a>
+{% endif %}{%  endfor  %}
+
+    {% if needsContainer %}
+
+        </div>
+        </section>
+    {%  endif %}
+{% endif %}

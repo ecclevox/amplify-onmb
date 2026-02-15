@@ -1,0 +1,9 @@
+
+addresses:
+  label: Address(es)
+  manage:
+    form: $/ecclevox/directory/models/address/fields.yaml
+    list: $/ecclevox/directory/models/address/columns.yaml
+  view:
+    list: $/ecclevox/directory/models/address/columns.yaml
+    toolbarButtons: create|delete

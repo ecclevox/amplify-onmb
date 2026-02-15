@@ -1,0 +1,22 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    photo:
+        label: Photo
+        sortable: false
+        type: image
+        width: 40
+        height: 40
+
+    name:
+        label: Church
+        sortable: true
+
+    city:
+        label: City
+        sortable: false
+        searchable: false
+#        type: relation
+#        nameFrom: city

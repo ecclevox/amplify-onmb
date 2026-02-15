@@ -1,0 +1,43 @@
+{% if __SELF__.events is not empty %}
+{% if needsContainer %}
+<section class="events-tease">
+    <div class="container">
+        <h2>Upcoming Events</h2>
+{% endif %}
+
+    <div class="with-gallery row with-left-margin">
+        <div class="col-12 col-lg-3 offset-lg-1">
+            {% for event in __SELF__.events %}
+                <a id="eventLink{{ event.id }}" href="{{ 'events/event'|page({slug: event.slug}) }}" class="events-tease-event">
+                    <div class="position-relative">
+                        <img src="{{  event.cover|media|resize(700, 392, {mode: 'crop'}) }}" class="img-fluid m-0" />
+                        <div class="event-date">{{  event.list_date|date('M d, Y') }}</div>
+                    </div>
+                    {% if event.cost_per_registrant %}
+                    <div class="registration-cost">
+                        {{ event.prettyCost }}
+                    </div>
+                    {% endif %}
+                    <h3>{{  event.title }}</h3>
+
+                    {% if event.capacity is not empty %}
+                        <div class="registration-capacity">
+                            {{ event.remaining }}
+                        </div>
+                    {% endif %}
+
+                </a>
+            {%  endfor  %}
+        </div>
+        <div class="col-12 col-lg-6 offset-lg-2">
+            <img src="{{ 'assets/images/gallery.jpg'|theme }}" class="img-fluid" />
+        </div>
+    </div>
+
+
+{% if needsContainer %}
+
+    </div>
+</section>
+{%  endif %}
+{% endif %}

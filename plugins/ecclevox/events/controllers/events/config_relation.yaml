@@ -1,0 +1,55 @@
+tags:
+  label: Tags
+  view:
+    list: $/ecclevox/events/models/eventtag/columns.yaml
+    toolbarButtons: add|remove|create|delete
+  manage:
+    list: $/ecclevox/events/models/eventtag/columns.yaml
+    form: $/ecclevox/events/models/eventtag/fields.yaml
+
+
+event_dates:
+  label: Date/Time
+  manage:
+    form: $/ecclevox/events/models/eventdate/fields.yaml
+    list: $/ecclevox/events/models/eventdate/columns.yaml
+  view:
+    list: $/ecclevox/events/models/eventdate/columns.yaml
+    toolbarButtons: create|delete
+
+ticket_types:
+  label: Ticket Options
+  manage:
+    form: $/ecclevox/events/models/tickettype/fields.yaml
+    list: $/ecclevox/events/models/tickettype/columns.yaml
+  view:
+    list: $/ecclevox/events/models/tickettype/columns.yaml
+    toolbarButtons: create|delete
+
+registration_form:
+  label: Registration Form
+  view:
+    form: $/ecclevox/events/models/registrationform/summary.yaml
+    toolbarButtons: create|update|link|unlink
+  manage:
+    form: $/ecclevox/events/models/registrationform/fields.yaml
+    list: $/ecclevox/events/models/registrationform/columns.yaml
+    
+attendees:
+  label: Sold Tickets
+  manage:
+    form: $/ecclevox/events/models/ticket/fields.yaml
+    list: $/ecclevox/events/models/ticket/columns.yaml
+  view:
+    list: $/ecclevox/events/models/ticket/columns.yaml
+#    toolbarButtons: create|delete
+
+
+registrations:
+  label: Registrations
+  manage:
+    form: $/ecclevox/events/models/registration/fields.yaml
+    list: $/ecclevox/events/models/registration/columns.yaml
+  view:
+    list: $/ecclevox/events/models/registration/columns.yaml
+#    toolbarButtons: create|delete

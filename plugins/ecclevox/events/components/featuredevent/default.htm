@@ -1,0 +1,41 @@
+{% set event = __SELF__.event %}
+{% if event %}
+<section class="featured">
+  <div class="container _full _nogutter">
+    <div class="grid _no-gutter">
+      <div class="col-12 col-md-6 _left">
+        <div class="featured-block">
+          <div class="featured-block_img">
+            <img src="{{ event.cover|media }}" alt="{{ event.title }}" />
+          </div>
+          <div class="featured-block_date">
+            {% if event.list_date %}
+            <div class="date-block">
+              <time datetime="2021-01-08">
+                {{ event.list_date.format('M d') }}
+              </time>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 _right">
+        <div class="featured-block">
+          <div class="headline _white">
+            <h2 class="headline_title">
+              {{ event.title }}
+            </h2>
+            <p>
+              {{ event.teaser }}
+            </p>
+          </div>
+          <a href="{{ 'event'|page({slug: event.slug}) }}" class="btn">LEARN MORE</a>
+          <div class="featured-block_time">
+            {{ event.list_time.format('gA') }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

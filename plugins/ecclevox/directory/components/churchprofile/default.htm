@@ -1,0 +1,61 @@
+{% set church = __SELF__.church %}
+<section class="churchprofile container-fluid-left py-5">
+    <div class="row">
+        <div class="church-people h-100">
+            <h1>{{ church.name }}</h1>
+
+            {% if __SELF__.profile_photo %}
+                <img src="{{ __SELF__.profile_photo.path|resize(1080, 1080, {mode: 'crop'}) }}"
+                     alt="{{ church.name }} family"
+                     class="d-none d-md-block" />
+                <img src="{{ __SELF__.profile_photo.path|resize(640, 360, {mode: 'crop'}) }}"
+                     alt="{{ church.name }} family"
+                     class="d-block d-md-none" />
+            {% else %}
+                <img src="{{ 'assets/images/church-people.jpg'|theme|resize(810, 810, {mode: 'crop'}) }}"
+                     class="img-fluid placeholder d-none d-md-block" alt="placeholder image" />
+                <img src="{{ 'assets/images/church-people.jpg'|theme|resize(640, 360, {mode: 'crop'}) }}"
+                     class="img-fluid placeholder d-block d-md-none" alt="placeholder image" />
+            {% endif %}
+        </div>
+        <div class="d-flex flex-column half-with-margin _square">
+        <div class="church-intro my-auto p-3">
+            {% if church.logo is not empty %}
+                <img src="{{ church.logo.path }}" alt="{{ church.name }} logo" />
+            {% else %}
+                <h1>{{ church.short }}</h1>
+            {% endif %}
+
+            {{ church.intro_p|raw }}
+
+            {% if church.addresses is not empty %}
+
+                {% if church.intro is not empty %}
+                    <h3>{{ church.address_heading | default('Where We Meet') }}</h3>
+                {% endif %}
+
+                <div class="church-address">
+                    {% for address in church.addresses %}
+                        {{ address.oneline }}<br />
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if church.phone is not empty or church.email is not empty %}
+                <div class="church-address">
+                    {% if church.phone is not empty %}
+                        {{ church.phone }}<br />
+                    {% endif %}
+                    {% if church.email is not empty %}
+                        <a href="mailto:{{ church.email }}">{{ church.email }}</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if church.url is not empty %}
+                <a href="{{ church.url }}" target="_blank" class="btn btn-secondary">Visit Website</a>
+            {% endif %}
+        </div>
+        </div>
+    </div>
+</section>

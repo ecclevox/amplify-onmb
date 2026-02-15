@@ -1,0 +1,8 @@
+event:
+  label: Event
+  view:
+    form: $/ecclevox/events/models/event/fields.yaml
+    toolbarButtons: link|unlink
+  manage:
+    form: $/ecclevox/events/models/event/fields.yaml
+    list: $/ecclevox/events/models/event/columns.yaml

@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Church
+
+# Model Form Field configuration
+form: $/ecclevox/directory/models/church/fields.yaml
+
+# Model Class name
+modelClass: Ecclevox\Directory\Models\Church
+
+# Default redirect location
+defaultRedirect: ecclevox/directory/churches
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: ecclevox/directory/churches/update/:id
+    redirectClose: ecclevox/directory/churches
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: ecclevox/directory/churches
+    redirectClose: ecclevox/directory/churches
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

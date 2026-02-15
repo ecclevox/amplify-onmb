@@ -1,0 +1,36 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    label:
+        type: text
+        label: Label
+        span: left
+
+    date:
+        label: Date
+        type: datepicker
+        required: true
+        mode: date
+        span: left
+
+
+
+    time:
+        label: Time
+        type: text
+#        mode: time
+        span: right
+
+#    time_end:
+#        label: End Time
+#        type: datepicker
+#        mode: time
+#        span: right
+
+    note:
+        label: Details
+        type: textarea
+
+

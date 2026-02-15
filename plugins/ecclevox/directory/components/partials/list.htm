@@ -1,0 +1,37 @@
+{% for church in __SELF__.churches %}
+<div class="churchdirectory-church row">
+    <div class="col-12 col-md-4 col-lg-3">
+{#        <a href="{{ 'churches/church'|page({slug: church.slug}) }}">#}
+        {% if church.photo %}
+        <img src="{{ church.photo.path|resize(540, 300, {mode: 'crop'}) }}" class="img-fluid" />
+{#        <img src="{{ church.photo.path|resize(640, 360, {mode: 'crop'}) }}" class="img-fluid d-block d-md-none" />#}
+        {% else %}
+        <img src="{{ 'assets/images/church-placeholder.jpg'|theme|resize(540, 300, {mode: 'crop'}) }}" class="img-fluid invisible" />
+{#        <img src="{{ 'assets/images/church-placeholder.jpg'|theme|resize(640, 360, {mode: 'crop'}) }}" class="img-fluid placeholder d-block d-md-none" />#}
+
+        {% endif %}
+{#        </a>#}
+    </div>
+    <div class="col-12 col-md-8 col-lg-9 church-info">
+        <h5>
+{#            <a href="{{ 'churches/church'|page({slug: church.slug}) }}">#}
+                {{ church.name }}
+{#            </a>#}
+        </h5>
+        <div class="church-address">
+            {% for address in church.addresses %}
+            {{ address.oneline }}<br />
+            {% endfor %}
+        </div>
+{#        <p>#}
+{#        {{ church.sentence|raw }}{% if church.sentence is not empty %}&hellip;{% endif %}#}
+{#        </p>#}
+
+        {% if church.url is not empty %}
+        <a class="my-3 btn-small" href="{{ church.url }}" target="_blank">
+            Visit Church Website <i class="fa fa-external-link"></i>
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}

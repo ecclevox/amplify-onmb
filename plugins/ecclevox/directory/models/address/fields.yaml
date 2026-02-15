@@ -1,0 +1,35 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    address1:
+        type: text
+        span: left
+        label: Address
+
+    address2:
+        type: text
+        span: right
+        label: Address Line 2
+
+    city:
+        type: text
+        span: left
+        label: City
+
+    postal:
+        type: text
+        span: right
+        label: Postal
+#
+#    name:
+#        span: left
+#        type: text
+#        label: Name
+#
+#    meeting:
+#        span: right
+#        type: text
+#        label: Meeting Time
+#

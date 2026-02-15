@@ -1,0 +1,36 @@
+{#<section class="section-map">#}
+{#    <div class="container">#}
+{#        <div class="ratio ratio-21x9" id="churchdirectorymap">#}
+{#{% partial '@map' %}#}
+{#        </div>#}
+{#    </div>#}
+{#</section>#}
+<section class="church-directory mt-0 pb-5">
+
+    <div class="container" >
+        <div class="row mb-4">
+            <div class="col-12 col-lg-8 offset-lg-2">
+                <div id="churchdirectorymap">
+                    {% partial '@map' %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container" >
+        <div class="row mb-4">
+            <div class="col-12 col-lg-8 offset-lg-2">
+                <div id="churchdirectorysearch">
+                    {% partial '@search' %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container" id="churchdirectorylist">
+        {% partial '@list' %}
+    </div>
+</section>
+<div class="d-none" id="churchdirectoryjson">
+    {% partial '@json' %}
+</div>
+
+

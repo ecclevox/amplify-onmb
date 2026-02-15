@@ -1,0 +1,91 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+#    id:
+#        label: ID
+#        disabled: true
+
+
+#    payment:
+#        tab: Registration
+#        span: left
+#        type: switch
+#        label: Require Payment to Register?
+#        default: unchecked
+#        trigger:
+#            action: show
+#            field: registration
+#            condition: checked
+
+
+#    payment_offline:
+#        tab: Registration
+#        span: right
+#        type: switch
+#        label: Allow Offline Payments?
+#        default: unchecked
+#        trigger:
+#            action: show
+#            field: payment
+#            condition: checked
+
+    name:
+        span: left
+        type: text
+        label: Option Name
+
+    price:
+        span: right
+        type: number
+        label: Cost per Ticket
+#
+#    cost_per_guest:
+#        tab: Registration
+#        span: right
+#        type: number
+#        label: Cost per Guest
+#        trigger:
+#            action: show
+#            field: payment
+#            condition: checked
+
+    max_per_registration:
+        span: left
+        type: number
+        label: Max for One Registration
+
+    capacity:
+        span: left
+        type: number
+        label: Max for Event
+
+    reserved:
+        span: right
+        type: number
+        label: Reserved/Sold
+        disabled: true
+
+    open:
+        span: left
+        type: datepicker
+        mode: date
+        label: Available On
+
+    close:
+        span: right
+        type: datepicker
+        mode: date
+        label: Available Until
+
+    unlock_code:
+        span: left
+        type: text
+        label: Use this code to unlock
+
+
+    registration_form:
+        label: Ask these questions during Registration
+        type: relation
+        emptyOption: (N/A)

@@ -1,0 +1,40 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    id:
+        label: ID
+        disabled: true
+        span: left
+
+    updated_at:
+        label: Updated
+        type: datepicker
+        span: right
+        disabled: true
+    #        useTimezone: true
+
+    first_name:
+        label: First Name
+        span: left
+        disabled: true
+
+    last_name:
+        label: Last Name
+        span: right
+        disabled: true
+
+    payment_total:
+        span: left
+        disabled: true
+        label: Payment Amount
+
+    payment_status:
+        span: right
+        label: Payment Status
+        disabled: true
+
+    link:
+        label: Private Confirmation URL
+        type: partial

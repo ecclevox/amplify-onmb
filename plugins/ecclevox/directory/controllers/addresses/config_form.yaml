@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Address
+
+# Model Form Field configuration
+form: $/ecclevox/directory/models/address/fields.yaml
+
+# Model Class name
+modelClass: Ecclevox\Directory\Models\Address
+
+# Default redirect location
+defaultRedirect: ecclevox/directory/addresses
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: ecclevox/directory/addresses/update/:id
+    redirectClose: ecclevox/directory/addresses
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: ecclevox/directory/addresses
+    redirectClose: ecclevox/directory/addresses
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

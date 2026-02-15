@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Registration Form
+
+# Model Form Field configuration
+form: $/ecclevox/events/models/registrationform/fields.yaml
+
+# Model Class name
+modelClass: Ecclevox\Events\Models\RegistrationForm
+
+# Default redirect location
+defaultRedirect: ecclevox/events/registrationforms
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: ecclevox/events/registrationforms/update/:id
+    redirectClose: ecclevox/events/registrationforms
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: ecclevox/events/registrationforms
+    redirectClose: ecclevox/events/registrationforms
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

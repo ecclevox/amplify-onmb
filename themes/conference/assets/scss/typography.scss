@@ -1,0 +1,101 @@
+@import url("https://use.typekit.net/lwi6dvw.css");
+
+
+
+$fontplain: "gotham", sans-serif;
+$fontplain-light-fw: 400;
+$fontplain-medium-fw: 700;
+$fontplain-bold-fw: 700;
+
+body,
+html {
+  font-size: 20px;
+  font-family: $fontplain;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  line-height: 1.2;
+  color: $black;
+
+  //@include media-breakpoint-up(md) {
+  //  font-size: 18px;
+  //}
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1;
+  font-family: $fontplain;
+  font-weight: $fontplain-light-fw;
+  margin-bottom: 1.2rem;
+
+  span {
+    color: $brand;
+  }
+}
+
+h1 + p {
+  color: $brand;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+h2,
+h3,
+h4 {
+  font-family: $fontplain;
+  font-weight: $fontplain-light-fw;
+  font-size: 2.5rem;
+  line-height: 1;
+
+  margin-bottom: 1.2rem;
+
+  //@include media-breakpoint-up(lg) {
+  //  font-size: 2rem;
+  //}
+  span {
+    font-weight: $fontplain-bold-fw;
+  }
+}
+
+h2 + p {
+  font-size: 1.2rem;
+}
+
+p + h3,
+h2 + h3 {
+  font-size: 1.2rem;
+  margin-top: 1em;
+  margin-bottom: 0.2em;
+  font-weight: $fontplain-bold-fw;
+}
+
+p,
+li,
+blockquote {
+  line-height: 1.2;
+
+  > img {
+    float: left;
+    margin-right: 1em;
+  }
+
+  &.note,
+  .note {
+    font-size: 0.9rem !important;
+    font-style: italic;
+    line-height: 1.333;
+  }
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-info {
+  font-size: 0.8rem;
+}
+
+em {
+  font-style: normal;
+  font-weight: bold;
+}

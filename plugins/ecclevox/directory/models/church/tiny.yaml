@@ -1,0 +1,12 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+fields:
+    name:
+        label: Church
+        span: left
+
+    city:
+        label: City
+        span: right

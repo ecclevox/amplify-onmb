@@ -1,0 +1,48 @@
+{% if __SELF__.events is not empty %}
+<section class="events">
+  <div class="container">
+    <div class="grid">
+      <div class="col-12 col-lg-6">
+        <div class="headline">
+          <h2 class="h1 headline_title">
+            Connecting means more than just Sundays!
+
+          </h2>
+<!--          <p>-->
+<!--            We are a community church who believes that we can connect more than just on Sunday’s for 1 hour.-->
+<!--          </p>-->
+        </div>
+        <div class="form-block">
+<!--					<span class="form-block_notifications">-->
+<!--						Sign up to get notifications on upcoming events-->
+<!--					</span>-->
+<!--          <form action="#url">-->
+<!--            <input type="email" placeholder="Enter your email here">-->
+<!--            <input type="submit" value="SIGN UP">-->
+<!--          </form>-->
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <ul class="events-list">
+          {% for event in __SELF__.events %}
+          <li>
+            <a href="{{ 'event'|page({slug: event.slug}) }}">
+              <div class="date-block _green">
+                <time datetime="{{ event.list_date.format('Y-m-d') }}">
+                  {{ event.list_date.format('M d') }}
+                </time>
+              </div>
+              <p>
+                {{ event.title }}<br />
+                {{ event.list_time.format('gA') }}
+              </p>
+            </a>
+          </li>
+          {% endfor %}
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
