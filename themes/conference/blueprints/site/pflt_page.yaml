@@ -1,0 +1,58 @@
+uuid: site-pflt-page
+handle: Site\PfltPage
+name: Provincial Faith & Life Page
+type: single
+
+navigation:
+  label: PFLT Page
+  icon: icon-leaf
+  order: 215
+
+fields:
+  intro:
+    label: Intro Paragraph
+    type: richeditor
+    size: large
+    comment: Top paragraph under the hero.
+  section_a_title:
+    label: Section A Title
+    type: text
+    span: left
+    comment: e.g. "The PFLT exists to help you get from here to there in good health."
+  section_a_body:
+    label: Section A Body
+    type: richeditor
+    size: large
+    comment: Rich text content under Section A title.
+  section_b_title:
+    label: Section B Title
+    type: text
+    span: left
+    comment: e.g. "We take the pulse of the churches of the Ontario MB Conference."
+  section_b_body:
+    label: Section B Body
+    type: richeditor
+    size: large
+    comment: Rich text content under Section B title.
+  provide_title:
+    label: "\"We Provide\" Title"
+    type: text
+    span: left
+    default: We Provide…
+  provide_list:
+    label: "\"We Provide\" List"
+    type: richeditor
+    size: large
+    comment: Use a bulleted list to describe services provided.
+  cta_text:
+    label: CTA Text (Optional)
+    type: text
+    span: left
+  cta_url:
+    label: CTA URL (Optional)
+    type: text
+    span: right
+  cta_new_tab:
+    label: Open CTA in new tab
+    type: checkbox
+    default: false

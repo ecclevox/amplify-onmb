@@ -47,6 +47,7 @@ class Plugin extends PluginBase
         return [
             'Ecclevox\Directory\Components\ChurchDirectory' => 'churchDirectory',
             'Ecclevox\Directory\Components\ChurchProfile' => 'churchProfile',
+            \Ecclevox\Directory\Components\ChurchSlider::class => 'churchSlider'
         ];
     }
 

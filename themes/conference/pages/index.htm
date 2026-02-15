@@ -1,0 +1,126 @@
+url = "/"
+layout = "home"
+title = "ONMB - All of Us. Everyday. For King Jesus."
+meta_title = "Welcome"
+
+[resources]
+css[] = "pages/index.css"
+
+[churchSlider]
+==
+<!-- Building Community Section -->
+<section class="community-section two-col-text-image">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 d-flex flex-column col-text">
+                <div class="my-auto">
+                    <h2>Building a Faithful Community Together</h2>
+                    <p >
+                        A vision where every church is part of a thriving, disciple-making community. Our aim is for each church to join in Jesus’ mission, cultivating a culture of growth, faith, and unity. Every step we take is geared toward supporting healthy ministries, building stronger connections, and transforming lives across our communities.
+                    </p>
+                    <a href="{{ 'about'|page }}" class="btn btn-primary mt-3" >Discover ONMB</a>
+                </div>
+            </div>
+            <div class="col-lg-6 col-image">
+                <div class="color-grid">
+                    <div class="color-circle" style="background-color: #1a237e;"></div>
+                    <div class="color-circle" style="background-color: #fdd835;"></div>
+                    <div class="color-circle" style="background-color: #ffb300;"></div>
+                    <div class="color-circle" style="background-color: #26a69a;"></div>
+                    <div class="color-circle" style="background-color: #66bb6a;"></div>
+
+                    <div class="color-circle" style="background-color: #26a69a;"></div>
+                    <div class="color-circle" style="background-color: #42a5f5;"></div>
+                    <div class="color-circle" style="background-color: #1e88e5;"></div>
+                    <div class="color-circle" style="background-color: #5c6bc0;"></div>
+                    <div class="color-circle" style="background-color: #1a237e;"></div>
+
+                    <div class="color-circle" style="background-color: #fdd835;"></div>
+                    <div class="color-circle" style="background-color: #ffb300;"></div>
+                    <div class="color-circle" style="background-color: #ff6f00;"></div>
+                    <div class="color-circle" style="background-color: #d84315;"></div>
+                    <div class="color-circle" style="background-color: #ff9800;"></div>
+                </div>
+                <div class="regions-text text-center">
+                    <h3>15 Regions</h3>
+                    <p class="note">supported by our network</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Statement -->
+<section class="mission-statement">
+    <div class="container">
+        <p>To cultivate a community and culture of healthy disciple-making churches and ministries, faithfully joining Jesus in his mission.</p>
+    </div>
+</section>
+
+<!-- Action Cards -->
+<section class="action-cards">
+    <div class="container">
+        <!-- Find a Church -->
+        <div class="action-card green">
+            <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=500" alt="Church community">
+            <div>
+                <h3>Find a Church Near You</h3>
+                <p>Discover a welcoming community in your region. Our extensive network across the province will help you find churches with ministries that align with your needs. Connect with a vibrant community where you can grow in your faith and serve others with passion.</p>
+                <a href="{{ 'find-a-church'|page }}" class="btn btn-green">Explore Churches Near You</a>
+            </div>
+        </div>
+
+        <!-- Join Events -->
+        <div class="action-card peach">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=500" alt="Events">
+            <div>
+                <h3>Join Our Events</h3>
+                <p>Unite with your community by attending leadership workshops, our annual convention, and gatherings designed to inspire and equip. From national gatherings to localized, connect with fellow believers, and grow closer to our collective mission through dynamic, interactive events.</p>
+                <a href="{{ 'events'|page }}" class="btn btn-orange">Browse Upcoming Events Near You</a>
+            </div>
+        </div>
+
+        <!-- Access Resources -->
+        <div class="action-card gray">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500" alt="Resources">
+            <div>
+                <h3>Access Helpful Resources</h3>
+                <p>Our digital library is filled with tools, guides, and tutorials to support your church and ministry. Whether you're looking for discipleship materials, leadership training, or worship resources, you'll find comprehensive tools to strengthen your community and enhance your spiritual journey.</p>
+                <a href="{{ 'resources'|page }}" class="btn btn-blue">Explore Resources</a>
+            </div>
+        </div>
+
+        <!-- Stay Connected -->
+        <div class="action-card yellow">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500" alt="Connect">
+            <div>
+                <h3>Stay Connected with Us</h3>
+                <p>Keep up with the latest news, podcasts, and media updates from our updates, and engage with a wider community on social media. We're your conduit for spiritual growth and encouragement, with content available across multiple platforms, ensuring you stay inspired no matter where life takes you.</p>
+                <a href="{{ 'contact'|page }}" class="btn btn-yellow-outline">Connect Online</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Network Section -->
+<section class="network-section">
+    <div class="container">
+        <p style="font-weight: 600; font-size: 1.4rem;">A network of churches across Ontario working together to multiply disciples and share the hope of Jesus in their communities.</p>
+        <a href="{{ 'find-a-church'|page }}" class="btn btn-primary">Discover Our Member Churches</a>
+
+            {% component 'churchSlider' %}
+    </div>
+</section>
+
+
+
+
+{#<!-- Bottom CTA -->#}
+{#<section class="bottom-cta">#}
+{#    <div class="container">#}
+{#        <div class="cta-content">#}
+{#            <p>Together, let's cultivate thriving disciple-making churches across Ontario and bring our shared mission to life.</p>#}
+{#            <a href="#" class="btn btn-primary">Have A Question?</a>#}
+{#        </div>#}
+{#    </div>#}
+{#</section>#}

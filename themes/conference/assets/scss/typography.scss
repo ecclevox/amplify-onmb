@@ -4,8 +4,11 @@
 
 $fontplain: "gotham", sans-serif;
 $fontplain-light-fw: 400;
-$fontplain-medium-fw: 700;
+$fontplain-medium-fw: 500;
 $fontplain-bold-fw: 700;
+
+$fonth: "impact", sans-serif;
+
 
 body,
 html {
@@ -24,29 +27,25 @@ html {
 h1 {
   font-size: 2.5rem;
   line-height: 1;
-  font-family: $fontplain;
-  font-weight: $fontplain-light-fw;
+  font-family: $fonth;
   margin-bottom: 1.2rem;
 
   span {
     color: $brand;
   }
 }
-
-h1 + p {
-  color: $brand;
-  font-size: 1.5rem;
-  line-height: 1;
-}
+//
+//h1 + p {
+//
+//}
 
 h2,
-h3,
-h4 {
-  font-family: $fontplain;
-  font-weight: $fontplain-light-fw;
+{
+  color: $dark;
   font-size: 2.5rem;
   line-height: 1;
-
+  font-family: $fonth;
+  font-weight: 400;
   margin-bottom: 1.2rem;
 
   //@include media-breakpoint-up(lg) {
@@ -56,9 +55,17 @@ h4 {
     font-weight: $fontplain-bold-fw;
   }
 }
+//
+//h2 + p {
+//  font-size: 1.2rem;
+//}
 
-h2 + p {
-  font-size: 1.2rem;
+h3,
+h4 {
+  font-family: $fonth;
+  font-weight: normal;
+  font-size: 1.8rem;
+  line-height: 1.2;
 }
 
 p + h3,
@@ -98,4 +105,10 @@ p:last-child {
 em {
   font-style: normal;
   font-weight: bold;
+}
+
+p.note {
+  font-size: 0.7rem;
+  line-height: 1.15;
+  font-style: normal;
 }

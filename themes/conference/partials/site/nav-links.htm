@@ -1,0 +1,32 @@
+
+==
+{% set activeNavLink = activeNavLink|default(this.page.id) %}
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle {{ activeNavLink == 'about' ? 'active' }}" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+    <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+{#        <li><a class="dropdown-item" href="{{ 'about'|page }}">About ONMB</a></li>#}
+        <li><a class="dropdown-item" href="{{ 'about/our-story'|page }}">Our Story</a></li>
+        <li><a class="dropdown-item" href="{{ 'about-mb-confession-of-faith'|page }}">MB Confession of Faith</a></li>
+        <li><a class="dropdown-item" href="{{ 'about-pflt'|page }}">PFLT</a></li>
+        <li><a class="dropdown-item" href="{{ 'about/staff-and-board'|page }}">Staff &amp; Board</a></li>
+    </ul>
+    
+</li>
+<li class="nav-item">
+    <a class="nav-link {{ activeNavLink == 'events' ? 'active' }}" href="{{ 'events/events'|page }}">Events</a>
+    
+</li>
+<li class="nav-item">
+    <a class="nav-link {{ activeNavLink == 'resources' ? 'active' }}" href="{{ 'resources/resources'|page }}">Resources</a>
+    
+</li>
+<li class="nav-item">
+    <a class="nav-link {{ activeNavLink == 'ministries' ? 'active' }}" href="{{ 'ministries/ministries'|page }}">Ministries</a>
+    
+</li>
+<li class="nav-item">
+    <a class="nav-link {{ activeNavLink == 'staff-and-board' ? 'active' }}" href="{{ 'about/staff-and-board'|page }}">Staff</a>
+    
+</li>
+<li class="nav-item"><a class="btn btn-primary ms-3" href="#get-started">Get Started</a></li>

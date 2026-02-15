@@ -1,544 +1,109 @@
-##
 description = "Default layout"
+
+[resources]
+scss[] = "app.scss"
+js[] = "app.js"
 ==
+
+function onStart() {
+    $this['brand'] = \Ecclevox\Amplify\Models\BrandSettings::instance();
+    $this['yell'] = \Ecclevox\Amplify\Models\YellSettings::instance();
+
+    // Use light header (white background) with brand-colored menu text
+    $this->page->blackStart = false;
+}
+
+==
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>October CMS - {{ this.page.meta_title ?: placeholder('pageTitle') }}</title>
-    <title>ONFIRE - All Hands. Everyday. For King Jesus.</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="{{ this.page.meta_description }}">
+    <meta name="title" content="{{ this.page.meta_title }}">
+    <title>{{ this.page.meta_title ?: placeholder('pageTitle') }}</title>
+    <link href="{{ 'assets/css/vendor.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/theme.css'|theme }}" rel="stylesheet">
+    {% styles %}
+    {% partial 'site/head/head-scripts' %}
+
     <style>
-        :root {
-            --primary-blue: #0066cc;
-            --dark-blue: #002b5c;
-            --light-green: #c8e6c9;
-            --peach: #ffd4b3;
-            --light-gray: #e8eaed;
-            --yellow: #ffd966;
+        /* White navbar with brand-colored text */
+        .navbar.bg-white .nav-link,
+        .navbar.bg-white .navbar-brand,
+        .top-bar .nav-link {
+            color: {{ brand.primary_color|default('#1a237e') }};
         }
-
-        body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            color: #333;
-        }
-
-        /* Header */
-        .top-bar {
-            background-color: #000;
-            color: #fff;
-            font-size: 0.85rem;
-            padding: 8px 0;
-        }
-
-        .navbar {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            padding: 15px 0;
-        }
-
-        .navbar-brand img {
-            height: 40px;
-        }
-
-        .navbar-nav .nav-link {
-            color: #333;
-            margin: 0 15px;
-            font-weight: 500;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-blue);
-            border: none;
-            border-radius: 5px;
-            padding: 10px 25px;
-            font-weight: 600;
-        }
-
-        .btn-primary:hover {
-            background-color: #0052a3;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600') center/cover;
-            color: white;
-            padding: 150px 0;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            line-height: 1.1;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 30px;
-        }
-
-        /* Building Community Section */
-        .community-section {
-            padding: 80px 0;
-            background-color: #f8f9fa;
-        }
-
-        .color-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
-            max-width: 400px;
-            margin: 20px auto;
-        }
-
-        .color-circle {
-            width: 100%;
-            padding-bottom: 100%;
-            border-radius: 50%;
-            position: relative;
-        }
-
-        .regions-text {
-            text-align: center;
-            margin-top: 30px;
-        }
-
-        .regions-text h3 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--dark-blue);
-        }
-
-        /* Mission Statement */
-        .mission-statement {
-            padding: 60px 0;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .mission-statement p {
-            font-size: 1.5rem;
-            line-height: 1.6;
-            color: #555;
-        }
-
-        /* Action Cards */
-        .action-cards {
-            padding: 80px 0;
-        }
-
-        .action-card {
-            border-radius: 15px;
-            padding: 40px;
-            margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .action-card img {
-            width: 250px;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-
-        .action-card.green { background-color: var(--light-green); }
-        .action-card.peach { background-color: var(--peach); }
-        .action-card.gray { background-color: var(--light-gray); }
-        .action-card.yellow { background-color: var(--yellow); }
-
-        .action-card h3 {
-            font-weight: 800;
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        .btn-secondary {
-            background-color: #fff;
-            color: var(--primary-blue);
-            border: 2px solid var(--primary-blue);
-            border-radius: 5px;
-            padding: 10px 25px;
-            font-weight: 600;
-        }
-
-        .btn-green {
-            background-color: #4caf50;
-            color: white;
-            border: none;
-        }
-
-        .btn-orange {
-            background-color: #ff9800;
-            color: white;
-            border: none;
-        }
-
-        .btn-blue {
-            background-color: var(--primary-blue);
-            color: white;
-            border: none;
-        }
-
-        .btn-yellow-outline {
-            background-color: transparent;
-            color: #333;
-            border: 2px solid #333;
-        }
-
-        /* Network Section */
-        .network-section {
-            padding: 80px 0;
-            background-color: #f8f9fa;
-            text-align: center;
-        }
-
-        .network-section p {
-            font-size: 1.3rem;
-            max-width: 700px;
-            margin: 0 auto 40px;
-            color: #555;
-        }
-
-        .church-logos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .church-logos img {
-            height: 50px;
-            opacity: 0.7;
-            filter: grayscale(100%);
-        }
-
-        /* Bottom CTA */
-        .bottom-cta {
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600') center/cover;
-            padding: 120px 0;
-            color: white;
-        }
-
-        .cta-content {
-            background-color: rgba(255,255,255,0.95);
-            color: #333;
-            padding: 60px;
-            border-radius: 15px;
-            max-width: 700px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .cta-content p {
-            font-size: 1.5rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark-blue);
-            color: white;
-            padding: 60px 0 30px;
-        }
-
-        footer h5 {
-            font-weight: 700;
-            margin-bottom: 20px;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-
-        footer a {
-            color: #ccc;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        .social-icons a {
-            color: white;
-            font-size: 1.3rem;
-            margin-right: 15px;
-        }
-
-        .copyright {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 0.85rem;
-            color: #999;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            .action-card {
-                flex-direction: column;
-                text-align: center;
-            }
-            .action-card img {
-                width: 100%;
-            }
+        .navbar.bg-white .nav-link.active,
+        .navbar.bg-white .nav-link:focus,
+        .navbar.bg-white .nav-link:hover {
+            color: {{ brand.secondary_color|default(brand.primary_color|default('#0d47a1')) }};
         }
     </style>
+
 </head>
-<body>
+<body class="{{ 'page-'~this.page.id }}">
+
+<!-- Header -->
+{#<header id="layout-header">#}
+{#    {% partial 'site/header' %}#}
+{#</header>#}
+
+{#{% partial 'site/flash-messages' %}#}
+
 <!-- Top Bar -->
 <div class="top-bar">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center">
-            <span>Meets: The 2025 Convention will be held in April! <a href="#" style="color: #4af;">Click here to register.</a></span>
-            <div>
-                <a href="#" class="text-white me-3" style="text-decoration: none;">Find a Church</a>
-                <a href="#" class="text-white" style="text-decoration: none;">Donate</a>
+        <div class="d-flex justify-content-between align-items-center ">
+            {% if yell.yellNow %}
+            <div class="shout">
+                {{ yell.text|raw }}
+                <span class="label">News:</span> The 2025 Convention will be held in April!
+                {% if yell.link and yell.button %}
+                    <a href="{{ yell.link }}">{{ yell.button }}</a>
+                {% endif %}
+            </div>
+            {% endif %}
+            <div class="d-flex flex-row flex-nowrap justify-content-between {% if not yell.yellNow %} ms-auto {% endif %}">
+                <a href="{{ 'find-a-church'|page }}" class="nav-link">Find a Church</a>
+                <a href="#" class="nav-link">Donate</a>
             </div>
         </div>
     </div>
 </div>
 
+
 <!-- Navigation -->
-<nav class="navbar navbar-expand-lg sticky-top">
+<nav class="navbar navbar-expand-lg sticky-top border-bottom sps--blw py-0">
     <div class="container">
-        <a class="navbar-brand" href="#">
-            <svg width="120" height="40" viewBox="0 0 120 40">
-                <text x="10" y="30" font-family="Arial Black" font-size="24" font-weight="900" fill="#0066cc">ONFIRE</text>
-            </svg>
-        </a>
+
+            <a class="navbar-brand" href="{{ 'index'|page }}">
+                <img src="{{ brand.alt_logo.path|resize(200) }}" alt="{{ brand.church_name }}" class="h-100 w-auto" />
+            </a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
-                <li class="nav-item"><a class="nav-link" href="#churches">Churches</a></li>
-                <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                <li class="nav-item"><a class="btn btn-primary ms-3" href="#get-started">Get Started</a></li>
+                {% partial 'site/nav-links' %}
             </ul>
         </div>
     </div>
 </nav>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <h1>ALL HANDS. EVERYDAY.<br>FOR KING JESUS.</h1>
-        <p>Forward-looking people are working together to cultivate healthy, disciple-making churches and ministries across Ontario. Join us in fulfilling the Great Commission!</p>
-        <a href="#" class="btn btn-primary btn-lg">Get Started</a>
-    </div>
-</section>
-
-<!-- Building Community Section -->
-<section class="community-section">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <h2 style="font-weight: 800; font-size: 2.5rem; color: #333;">Building a Faithful Community Together</h2>
-                <p style="margin-top: 20px; line-height: 1.8;">ONFIRE exists to cultivate healthy, disciple-making churches and ministries. Our goal is to help equip churches to teach others, celebrate the centrality of the local church, encourage evangelism, support collaboration and cooperation, and cultivate a passion for disciple-making within Ontario and across the world.</p>
-                <a href="#" class="btn btn-primary mt-3">Become ONFIRE</a>
-            </div>
-            <div class="col-lg-6">
-                <div class="color-grid">
-                    <div class="color-circle" style="background-color: #1a237e;"></div>
-                    <div class="color-circle" style="background-color: #fdd835;"></div>
-                    <div class="color-circle" style="background-color: #ffb300;"></div>
-                    <div class="color-circle" style="background-color: #26a69a;"></div>
-                    <div class="color-circle" style="background-color: #66bb6a;"></div>
-
-                    <div class="color-circle" style="background-color: #26a69a;"></div>
-                    <div class="color-circle" style="background-color: #42a5f5;"></div>
-                    <div class="color-circle" style="background-color: #1e88e5;"></div>
-                    <div class="color-circle" style="background-color: #5c6bc0;"></div>
-                    <div class="color-circle" style="background-color: #1a237e;"></div>
-
-                    <div class="color-circle" style="background-color: #fdd835;"></div>
-                    <div class="color-circle" style="background-color: #ffb300;"></div>
-                    <div class="color-circle" style="background-color: #ff6f00;"></div>
-                    <div class="color-circle" style="background-color: #d84315;"></div>
-                    <div class="color-circle" style="background-color: #ff9800;"></div>
-                </div>
-                <div class="regions-text">
-                    <h3>15 Regions</h3>
-                    <p>Operating in the region</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Mission Statement -->
-<section class="mission-statement">
-    <div class="container">
-        <p>To cultivate a community and culture of healthy disciple-making churches and ministries, faithfully joining Jesus in his mission.</p>
-    </div>
-</section>
-
-<!-- Action Cards -->
-<section class="action-cards">
-    <div class="container">
-        <!-- Find a Church -->
-        <div class="action-card green">
-            <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=500" alt="Church community">
-            <div>
-                <h3>Find a Church Near You</h3>
-                <p>Discover a welcoming community in your region. Our extensive network across the province will help you find churches with ministries that align with your needs. Connect with a vibrant community where you can grow in your faith and serve others with passion.</p>
-                <a href="#" class="btn btn-green">Explore Churches In Our Partner</a>
-            </div>
-        </div>
-
-        <!-- Join Events -->
-        <div class="action-card peach">
-            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=500" alt="Events">
-            <div>
-                <h3>Join Our Events</h3>
-                <p>Unite with your community by attending leadership workshops, our annual convention, and gatherings designed to inspire and equip. From national gatherings to localized, connect with fellow believers, and grow closer to our collective mission through dynamic, interactive events.</p>
-                <a href="#" class="btn btn-orange">Browse Upcoming Events Near You</a>
-            </div>
-        </div>
-
-        <!-- Access Resources -->
-        <div class="action-card gray">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500" alt="Resources">
-            <div>
-                <h3>Access Helpful Resources</h3>
-                <p>Our digital library is filled with tools, guides, and tutorials to support your church and ministry. Whether you're looking for discipleship materials, leadership training, or worship resources, you'll find comprehensive tools to strengthen your community and enhance your spiritual journey.</p>
-                <a href="#" class="btn btn-blue">Explore Resources In Way You Can</a>
-            </div>
-        </div>
-
-        <!-- Stay Connected -->
-        <div class="action-card yellow">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500" alt="Connect">
-            <div>
-                <h3>Stay Connected with Us</h3>
-                <p>Keep up with the latest news, podcasts, and media updates from our updates, and engage with a wider community on social media. We're your conduit for spiritual growth and encouragement, with content available across multiple platforms, ensuring you stay inspired no matter where life takes you.</p>
-                <a href="#" class="btn btn-yellow-outline">Connect Online</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Network Section -->
-<section class="network-section">
-    <div class="container">
-        <p style="font-weight: 600; font-size: 1.4rem;">A network of churches across Ontario working together to multiply disciples and share the hope of Jesus in their communities.</p>
-        <a href="#" class="btn btn-primary">Discover Our Member Churches</a>
-
-        <div class="church-logos">
-            <span style="font-weight: 700; color: #666;">REDEEMER</span>
-            <span style="font-weight: 700; color: #666;">CONNEXUS</span>
-            <span style="font-weight: 700; color: #666;">Meeting House</span>
-            <span style="font-weight: 700; color: #666;">WESTNEY</span>
-            <span style="font-weight: 700; color: #666;">NORTH PARK</span>
-            <span style="font-weight: 700; color: #666;">Meeting House</span>
-            <span style="font-weight: 700; color: #666;">WESTGATE</span>
-            <span style="font-weight: 700; color: #666;">NEW LIFE</span>
-        </div>
-    </div>
-</section>
-
-<!-- Bottom CTA -->
-<section class="bottom-cta">
-    <div class="container">
-        <div class="cta-content">
-            <p>Together, let's cultivate thriving disciple-making churches across Ontario and bring our shared mission to life.</p>
-            <a href="#" class="btn btn-primary">Have A Question?</a>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-3">
-                <svg width="100" height="35" viewBox="0 0 100 35" class="mb-3">
-                    <text x="5" y="25" font-family="Arial Black" font-size="20" font-weight="900" fill="white">ONFIRE</text>
-                </svg>
-                <p style="font-size: 0.85rem; color: #999;">Ontario Network for International Renewal</p>
-            </div>
-            <div class="col-md-3">
-                <h5>CONTACT</h5>
-                <p style="font-size: 0.9rem;">123 King St, Toronto, ON<br>M5H 1A1</p>
-                <p style="font-size: 0.9rem;">info@onfire.org<br>(647) 555-1234</p>
-            </div>
-            <div class="col-md-3">
-                <h5>QUICK LINKS</h5>
-                <a href="#">Find a Church</a>
-                <a href="#">Become a Member</a>
-                <a href="#">Submit Resources</a>
-                <a href="#">Partner With Us</a>
-                <a href="#">FAQ</a>
-            </div>
-            <div class="col-md-3">
-                <h5>CONNECT</h5>
-                <a href="#">Get Started</a>
-                <a href="#">Our Team</a>
-                <a href="#">Contact Us</a>
-                <div class="social-icons mt-3">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="copyright">
-            © 2025 Ontario Fire Churches | All Rights Reserved
-        </div>
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-        <meta name="description" content="{{ this.page.meta_description }}">
-        <meta name="title" content="{{ this.page.meta_title }}">
-        {% partial 'site/head/head-links' %}
-        {% partial 'site/head/head-scripts' %}
-        {% partial 'site/head/analytics-code' %}
-    </head>
-    <body class="{{ 'page-'~this.page.id }}">
-
-        <!-- Header -->
-        <header id="layout-header">
-            {% partial 'site/header' %}
-        </header>
-
-        {% partial 'site/flash-messages' %}
+{# Hero removed per new design: white header, no hero image on default layout #}
 
         <!-- Content -->
         <section id="layout-content">
             {% page %}
         </section>
+{% partial 'site/footer' %}
 
-        <!-- Footer -->
-        <footer id="layout-footer">
-            {% partial 'site/footer' %}
-        </footer>
-
-        <!-- Mobile -->
-        {% partial 'site/nav-mobile' %}
-
-        <!-- How the page is made -->
-        {% partial 'site/how-its-made' %}
-    </body>
+</body>
 </html>
+{#        #}
+
+
+

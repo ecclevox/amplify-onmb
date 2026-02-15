@@ -1,0 +1,176 @@
+
+:root {
+    --primary-blue: #0066cc;
+    --dark-blue: #002b5c;
+    --light-green: #c8e6c9;
+    --peach: #ffd4b3;
+    --light-gray: #e8eaed;
+    --yellow: #ffd966;
+}
+
+
+/* Header */
+
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.color-circle {
+    width: 100%;
+    padding-bottom: 100%;
+    border-radius: 50%;
+    position: relative;
+}
+
+
+/* Mission Statement */
+.mission-statement {
+    padding: 60px 0;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.mission-statement p {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Action Cards */
+.action-cards {
+    padding: 80px 0;
+}
+
+.action-card {
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.action-card img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.action-card.green { background-color: var(--light-green); }
+.action-card.peach { background-color: var(--peach); }
+.action-card.gray { background-color: var(--light-gray); }
+.action-card.yellow { background-color: var(--yellow); }
+
+.action-card h3 {
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    border-radius: 5px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.btn-green {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+}
+
+.btn-orange {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+}
+
+.btn-blue {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+}
+
+.btn-yellow-outline {
+    background-color: transparent;
+    color: #333;
+    border: 2px solid #333;
+}
+
+/* Network Section */
+.network-section {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+.network-section p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #555;
+}
+
+.church-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.church-logos img {
+    height: 50px;
+    opacity: 0.7;
+    filter: grayscale(100%);
+}
+
+/* Bottom CTA */
+.bottom-cta {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600') center/cover;
+    padding: 120px 0;
+    color: white;
+}
+
+.cta-content {
+    background-color: rgba(255,255,255,0.95);
+    color: #333;
+    padding: 60px;
+    border-radius: 15px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cta-content p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Footer styles moved to elements/footer.css; remove generic footer overrides to inherit site typography */
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .action-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .action-card img {
+        width: 100%;
+    }
+}

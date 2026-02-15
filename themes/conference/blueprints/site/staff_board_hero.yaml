@@ -1,0 +1,40 @@
+uuid: site-staff-board-hero
+handle: Site\StaffBoardHero
+name: Staff & Board Hero
+type: single
+
+navigation:
+  label: Staff & Board Hero
+  icon: icon-users
+  order: 210
+
+fields:
+  title:
+    label: Title
+    type: text
+    span: left
+  subtitle:
+    label: Subtitle
+    type: text
+    span: right
+  intro:
+    label: Intro
+    type: richeditor
+    size: large
+  hero_image:
+    label: Hero Image
+    type: fileupload
+    mode: image
+    span: left
+  cta_text:
+    label: CTA Text
+    type: text
+    span: left
+  cta_url:
+    label: CTA URL
+    type: text
+    span: right
+  cta_new_tab:
+    label: Open in new tab
+    type: checkbox
+    default: false

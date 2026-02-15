@@ -1,0 +1,47 @@
+.nav-link {
+  font-size: 0.8rem;
+  color: $black;
+  font-weight: 500;
+  text-wrap: nowrap;
+}
+
+.nav-link + .nav-link {
+  margin-left: 1rem;
+}
+
+nav.navbar.sticky-top {
+  &.sps--abv {
+    background: transparent;
+    transition: background 0.3s ease-in-out;
+
+    .nav-link {
+      color: #fff;
+    }
+  }
+
+  &.sps--blw {
+    background: $dark;
+
+    .nav-link {
+      color: $white;
+    }
+  }
+
+  .navbar-brand {
+    height: 5.35rem; // includes vertical padding
+    width: auto;
+    padding: 0.8rem 1rem 0.8rem 0;
+  }
+}
+
+#navbarNav {
+
+  .nav-link {
+    font-weight: 900;
+    font-size: 0.7rem;
+  }
+}
+
+nav.navbar + section.hero {
+  margin-top: -5.5rem; // navbar.brand height plus padding
+}

@@ -26,22 +26,22 @@ fields:
         span: left
         type: text
 
-    addresses_heading:
-        type: text
-        default: Where We Meet
-        label: Address Heading
-        span: left
-
+#    addresses_heading:
+#        type: text
+#        default: Where We Meet
+#        label: Address Heading
+#        span: left
+#
     addresses:
         label: Address(es)
         span: left
         type: relation
 
-    photo:
-        label: Church Photo
-        span: right
-        type: fileupload
-        mode: image
+#    photo:
+#        label: Church Photo
+#        span: right
+#        type: fileupload
+#        mode: image
 
     logo:
         label: Logo
@@ -49,13 +49,13 @@ fields:
         type: fileupload
         mode: image
 
-    photo_people:
-        label: People Photo
-        span: right
-        type: fileupload
-        mode: image
-
-    intro:
-        label: Description
-        span: left
-        type: richeditor
+#    photo_people:
+#        label: People Photo
+#        span: right
+#        type: fileupload
+#        mode: image
+#
+#    intro:
+#        label: Description
+#        span: left
+#        type: richeditor

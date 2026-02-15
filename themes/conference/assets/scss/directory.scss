@@ -1,0 +1,29 @@
+.church-slider {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+
+  .slick-slide {
+    opacity: 0.5;
+    transform: scale(0.7);
+    transition: all 300ms ease;
+
+    &.slick-current {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    a {
+      height: 12rem;
+      width: 100%;
+      background: white;
+      border-radius: 1rem;
+      padding: 10px;
+    }
+
+    img {
+      max-height: 250px;
+      height: auto;
+      width: 100%;
+    }
+  }
+}

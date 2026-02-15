@@ -1,0 +1,106 @@
+uuid: site-confession-page
+handle: Site\ConfessionPage
+name: MB Confession of Faith Page
+type: single
+
+navigation:
+  label: Confession of Faith Page
+  icon: icon-book
+  order: 220
+
+fields:
+  # Top/intro section (beside the left image)
+  intro_title:
+    label: Intro Title
+    type: text
+    span: left
+    default: Mennonite Brethren Confession of Faith
+  intro_body:
+    label: Intro Body
+    type: richeditor
+    size: large
+    comment: Rich text shown to the right of the cover image. Use paragraphs; headings will be styled automatically.
+
+  # Left column: cover image + order CTA
+  left_image:
+    label: Cover Image
+    type: fileupload
+    mode: image
+    span: left
+  order_cta_text:
+    label: Order CTA Text
+    type: text
+    span: left
+    comment: e.g. "Order your copy here"
+  order_cta_url:
+    label: Order CTA URL
+    type: text
+    span: right
+  order_cta_new_tab:
+    label: Open Order CTA in new tab
+    type: checkbox
+    default: true
+
+  # Quick links under intro body
+  link1_text:
+    label: Link 1 Text
+    type: text
+    span: left
+    comment: e.g. "Introduction to the MB Confession of Faith"
+  link1_url:
+    label: Link 1 URL
+    type: text
+    span: right
+  link1_new_tab:
+    label: Link 1 in new tab
+    type: checkbox
+    default: true
+  link2_text:
+    label: Link 2 Text
+    type: text
+    span: left
+    comment: e.g. "MB Confession of Faith"
+  link2_url:
+    label: Link 2 URL
+    type: text
+    span: right
+  link2_new_tab:
+    label: Link 2 in new tab
+    type: checkbox
+    default: true
+
+  # Second section (image + "AS CHRISTIANS..." list)
+  feature_image:
+    label: Feature Image (Right/Left Pair)
+    type: fileupload
+    mode: image
+    span: left
+  turn_title:
+    label: Section Title (Turning)
+    type: text
+    span: right
+    default: "AS CHRISTIANS, WE ARE CALLED TO TURN:"
+  turn_list:
+    label: Turning List
+    type: richeditor
+    size: large
+    comment: Provide a bulleted list of the call to turn statements.
+  turn_paragraph:
+    label: Closing Paragraph
+    type: richeditor
+    size: large
+    comment: Final sentence/paragraph under the list.
+
+  # Optional CTA at the end of the page
+  cta_text:
+    label: CTA Text (Optional)
+    type: text
+    span: left
+  cta_url:
+    label: CTA URL (Optional)
+    type: text
+    span: right
+  cta_new_tab:
+    label: Open CTA in new tab
+    type: checkbox
+    default: false

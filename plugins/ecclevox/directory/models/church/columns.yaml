@@ -3,20 +3,20 @@
 # ===================================
 
 columns:
-    photo:
-        label: Photo
+    logo:
+        label: Logo
         sortable: false
         type: image
-        width: 40
+        width: 160
         height: 40
 
     name:
         label: Church
         sortable: true
 
-    city:
-        label: City
-        sortable: false
-        searchable: false
+#    city:
+#        label: City
+#        sortable: false
+#        searchable: false
 #        type: relation
 #        nameFrom: city

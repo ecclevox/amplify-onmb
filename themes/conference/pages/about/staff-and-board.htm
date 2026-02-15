@@ -1,0 +1,248 @@
+url = "/about/staff-and-board"
+layout = "default"
+title = "Staff and Board"
+meta_title = "Staff and Board"
+
+[entryRecord]
+handle = "Site\\StaffBoardHero"
+==
+{% set hero = entryRecord %}
+
+<!-- Hero (editable via Tailor) -->
+<section class="hero py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-7">
+                <h1 class="text-uppercase mb-3">{{ hero.title ?: 'Staff & Board' }}</h1>
+                {% if hero.subtitle %}
+                    <p class="lead mb-3">{{ hero.subtitle }}</p>
+                {% endif %}
+                {% if hero.intro %}
+                    <div class="mb-3">{{ hero.intro|raw }}</div>
+                {% endif %}
+                {% if hero.cta_text and hero.cta_url %}
+                    <p class="mt-3">
+                        <a href="{{ hero.cta_url }}" class="btn btn-primary"
+                           {% if hero.cta_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ hero.cta_text }}</a>
+                    </p>
+                {% endif %}
+            </div>
+            <div class="col-12 col-lg-5 text-center">
+                {% if hero.hero_image %}
+                    <img src="{{ hero.hero_image.path|resize(1200, 0, { mode: 'auto' }) }}" alt="{{ hero.title }}" class="img-fluid rounded"/>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Staff Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="text-uppercase fw-bold">Meet the ONMB Staff</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="h-100 text-center p-3">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/trevor.png" alt="Trevor Seath" class="img-fluid rounded-circle mb-3" style="max-width: 240px;"/>
+                    <h5 class="mb-1">Trevor Seath</h5>
+                    <div class="text-muted small mb-2">Executive Director</div>
+                    <div><a href="mailto:tseath@onmb.org">tseath@onmb.org</a></div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="h-100 text-center p-3">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/ryan.png" alt="Ryan Jantzi" class="img-fluid rounded-circle mb-3" style="max-width: 240px;"/>
+                    <h5 class="mb-1">Ryan Jantzi</h5>
+                    <div class="text-muted small mb-2">Ministry Director</div>
+                    <div><a href="mailto:rjantzi@onmb.org">rjantzi@onmb.org</a></div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="h-100 text-center p-3">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/kristi.png" alt="Kristi Lee" class="img-fluid rounded-circle mb-3" style="max-width: 240px;"/>
+                    <h5 class="mb-1">Kristi Lee</h5>
+                    <div class="text-muted small mb-2">Operations &amp; Communications Manager</div>
+                    <div><a href="mailto:klee@onmb.org">klee@onmb.org</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Board Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="text-uppercase fw-bold">Meet the Board of Directors</h2>
+        </div>
+
+        <div class="row g-4 mb-3">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/michelle.png" alt="Michelle Knowles" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Michelle Knowles</h6>
+                    <div class="small">WMB Church</div>
+                    <div class="text-muted small">Board Chair</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/doug-v.png" alt="Doug Valerio" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Doug Valerio</h6>
+                    <div class="small">Manotick Community Church</div>
+                    <div class="text-muted small">Board Vice-Chair</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/anita-b.png" alt="Anita Boles" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Anita Boles</h6>
+                    <div class="small">WMB Church</div>
+                    <div class="text-muted small">Board Treasurer</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/meghan.png" alt="Meghan Plett" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Meghan Plett</h6>
+                    <div class="small">Cornerstone Community Church</div>
+                    <div class="text-muted small">Board Secretary</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/andrew-p.png" alt="Andrew Plett" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Andrew Plett</h6>
+                    <div class="small">Mountain Park Church</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/brent.png" alt="Brent Kipfer" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Brent Kipfer</h6>
+                    <div class="small">Maple View Mennonite</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/noah.png" alt="Noah Grossman" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Noah Grossman</h6>
+                    <div class="small">The Gathering Ottawa</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/tanya.png" alt="Tanya Janssen" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Tanya Janssen</h6>
+                    <div class="small">Kingsfield-Zurich Mennonite</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-12 col-md-6 col-lg-3 offset-lg-1">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/jeff-m.png" alt="Jeff Martens" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Jeff Martens</h6>
+                    <div class="small">Cornerstone Community Church</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/karen-w.png" alt="Karen West" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Karen West</h6>
+                    <div class="small">WMB Church</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/sanjay-k.png" alt="Sanjay Kasukurthy" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Sanjay Kasukurthy</h6>
+                    <div class="small">New Life Christian Church</div>
+                    <div class="text-muted small">Board Member</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Provincial Faith & Life Team -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="text-uppercase fw-bold">Meet the Provincial Faith &amp; Life Team</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/renee.png" alt="Renée Serez" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Renée Serez</h6>
+                    <div class="small">WMB Church</div>
+                    <div class="text-muted small">Team Vice-Chair</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/richard.png" alt="Richard Martens" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Richard Martens</h6>
+                    <div class="small">Glencairn MB Church</div>
+                    <div class="text-muted small">Team Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/dave.png" alt="Dave Fowler" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Dave Fowler</h6>
+                    <div class="small">Retired Chaplain</div>
+                    <div class="text-muted small">Team Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/andrew-p.png" alt="Andrew Plett" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Andrew Plett</h6>
+                    <div class="small">Mountain Park Church</div>
+                    <div class="text-muted small">Team Member</div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4 mt-1">
+            <div class="col-12 col-md-6 col-lg-3 offset-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/matt.png" alt="Matt Unruh" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Matt Unruh</h6>
+                    <div class="small">Cornerstone Community Church</div>
+                    <div class="text-muted small">Team Member</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="text-center p-3 h-100">
+                    <img src="https://onmb.org/wp-content/uploads/2025/04/ryan-1.png" alt="Ryan Jantzi" class="img-fluid rounded-circle mb-3" style="max-width: 200px;"/>
+                    <h6 class="mb-1">Ryan Jantzi</h6>
+                    <div class="small">Maple View Mennonite</div>
+                    <div class="text-muted small">ONMB Ministry Director</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero h1 { font-weight: 800; }
+    .hero .lead { font-weight: 600; }
+    .text-uppercase { letter-spacing: .02em; }
+    .rounded-circle { border-radius: 50%!important; }
+</style>

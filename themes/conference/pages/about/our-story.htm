@@ -1,0 +1,153 @@
+url = "/about/our-story"
+layout = "default"
+title = "Our Story"
+meta_title = "Our Story"
+
+[entryRecord hero]
+handle = "Site\\StaffBoardHero"
+
+[entryRecord story]
+handle = "Site\\OurStoryPage"
+==
+{% set hero = hero %}
+{% set page = story %}
+
+<!-- Hero (editable via Tailor: Site\StaffBoardHero) -->
+<section class="hero py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-7">
+                <h1 class="text-uppercase mb-3">{{ hero.title ?: 'Our Story' }}</h1>
+                {% if hero.subtitle %}
+                    <p class="lead mb-3">{{ hero.subtitle }}</p>
+                {% endif %}
+                {% if hero.intro %}
+                    <div class="mb-3">{{ hero.intro|raw }}</div>
+                {% endif %}
+                {% if hero.cta_text and hero.cta_url %}
+                    <p class="mt-3">
+                        <a href="{{ hero.cta_url }}" class="btn btn-primary"
+                           {% if hero.cta_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ hero.cta_text }}</a>
+                    </p>
+                {% endif %}
+            </div>
+            <div class="col-12 col-lg-5 text-center">
+                {% if hero.hero_image %}
+                    <img src="{{ hero.hero_image.path|resize(1200, 0, { mode: 'auto' }) }}" alt="{{ hero.title }}" class="img-fluid rounded"/>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Intro copy -->
+<section class="py-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                {% if page.intro_title %}
+                    <h2 class="text-uppercase fw-bold mb-3 text-center">{{ page.intro_title }}</h2>
+                {% endif %}
+                {% if page.intro_body %}
+                    <div class="lead text-center">{{ page.intro_body|raw }}</div>
+                {% else %}
+                    <div class="lead text-center">
+                        <p>The <strong>ONMB Our Story</strong> is a monthly publication that will keep you up to date with all things ONMB.</p>
+                        <p>With each monthly issue, we’ll provide glimpses into God’s work among us and share vision for how we sense Him calling us forward. Although we’re spread throughout the province, we can walk shoulder to shoulder in Jesus’ mission. We hope these letters help us listen to the Holy Spirit together as we ask Him to reveal a brighter, clearer picture of all that He wants to do in and through us for Jesus’ glory.</p>
+                        <p>May we all be faithful witnesses, clearly sharing the good news and may we see Jesus’ kingdom come in greater fullness in our churches and communities!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Archive grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="text-uppercase fw-bold">{{ page.archive_title ?: 'Past ONMB Our Story Publications.' }}</h2>
+        </div>
+
+        {% set items = [] %}
+        {% if page.issues and page.issues|length %}
+            {% set items = page.issues %}
+        {% else %}
+            {% set items = [
+                {
+                    item_title: 'Our Story – Summer Issue',
+                    item_url: 'https://onmb.org/our-story-summer-issue/',
+                    item_new_tab: true,
+                    item_date: 'July 8, 2024',
+                    item_image: null
+                },
+                {
+                    item_title: 'Our Story – May Issue',
+                    item_url: 'https://onmb.org/our-story-may-issue/',
+                    item_new_tab: true,
+                    item_date: 'May 29, 2024',
+                    item_image: null
+                },
+                {
+                    item_title: 'Our Story – April Issue',
+                    item_url: 'https://onmb.org/our-story-april-issue/',
+                    item_new_tab: true,
+                    item_date: 'April 30, 2024',
+                    item_image: null
+                }
+            ] %}
+        {% endif %}
+
+        <div class="row g-4">
+            {% for item in items %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="story-card h-100">
+                        {% set href = item.item_url ?: '#' %}
+                        <a href="{{ href }}" class="story-image d-block"
+                           {% if item.item_new_tab %}target="_blank" rel="noopener"{% endif %}>
+                            {% if item.item_image %}
+                                <img src="{{ item.item_image.path|resize(800, 0, { mode: 'auto' }) }}" alt="{{ item.item_title }}" class="img-fluid rounded"/>
+                            {% else %}
+                                <div class="story-placeholder rounded"></div>
+                            {% endif %}
+                        </a>
+                        <div class="p-3">
+                            <h3 class="h5 fw-bold mb-1"><a href="{{ href }}" class="link-unstyled"
+                                {% if item.item_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ item.item_title }}</a></h3>
+                            {% if item.item_date %}
+                                <div class="text-muted small">{{ item.item_date }}</div>
+                            {% endif %}
+                            <div class="mt-2">
+                                <a href="{{ href }}" class="btn btn-sm btn-outline-primary"
+                                   {% if item.item_new_tab %}target="_blank" rel="noopener"{% endif %}>Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if page.cta_text and page.cta_url %}
+            <div class="text-center mt-4">
+                <a href="{{ page.cta_url }}" class="btn btn-primary"
+                   {% if page.cta_new_tab %}target="_blank" rel="noopener"{% endif %}>{{ page.cta_text }}</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+    .hero h1 { font-weight: 800; }
+    .hero .lead { font-weight: 600; }
+    .text-uppercase { letter-spacing: .02em; }
+    .fw-bold { font-weight: 800 !important; }
+    .story-card { border: 1px solid #e7e7e7; border-radius: 8px; overflow: hidden; background: #fff; }
+    .story-image img { width: 100%; height: auto; display: block; }
+    .story-placeholder { width: 100%; aspect-ratio: 4/3; background: #f1f3f5; }
+    .link-unstyled { color: inherit; text-decoration: none; }
+    .link-unstyled:hover, .link-unstyled:focus { text-decoration: underline; }
+    @media (prefers-color-scheme: dark) {
+        .story-card { background: #0b1622; border-color: #233446; }
+        .story-placeholder { background: #152535; }
+    }
+</style>

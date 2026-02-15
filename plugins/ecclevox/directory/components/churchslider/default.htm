@@ -1,0 +1,67 @@
+<div class="church-slider">
+    {% for church in __SELF__.churches %}
+        <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+            <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+            </div>
+        </a>
+    {% endfor %}
+    {% for church in __SELF__.churches %}
+            <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+                </div>
+            </a>
+    {% endfor %}  {% for church in __SELF__.churches %}
+            <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+                </div>
+
+            </a>
+    {% endfor %}  {% for church in __SELF__.churches %}
+            <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+                </div>
+            </a>
+    {% endfor %}  {% for church in __SELF__.churches %}
+            <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+                </div>
+            </a>
+    {% endfor %}
+    {% for church in __SELF__.churches %}
+        <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+            </div>
+        </a>
+    {% endfor %}
+    {% for church in __SELF__.churches %}
+        <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+            </div>
+        </a>
+    {% endfor %}
+    {% for church in __SELF__.churches %}
+        <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+            </div>
+        </a>
+    {% endfor %}
+    {% for church in __SELF__.churches %}
+        <a href="#" target="_blank"><div class="h-100 d-flex flex-column justify-content-center">
+                <img src="{{ church.logo.path }}" alt="{{ church.name }}" />
+            </div>
+        </a>
+    {% endfor %}
+</div>
+
+<script type="application/javascript">
+    jQuery(document).ready(function() {
+        jQuery('.church-slider').slick({
+            slidesToShow: 5,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 3000,
+            centerMode: true,
+            infinite: true,
+        });
+    });
+</script>

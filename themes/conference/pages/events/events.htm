@@ -1,0 +1,39 @@
+url = "/events"
+layout = "default"
+title = "Events"
+
+[eventsList]
+skipEvent = ""
+==
+<section class="action-cards">
+    <div class="container">
+        <div class="action-card peach mb-4">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=500" alt="Events">
+            <div>
+                <h3>Upcoming Events</h3>
+                <p>Workshops, gatherings, and our annual convention designed to inspire and equip. Join us and connect with community.</p>
+            </div>
+        </div>
+
+        {% set items = eventsList.events() %}
+        {% if items|length %}
+            {% for ev in items %}
+                <a class="action-card gray text-decoration-none mb-3" href="{{ 'events/event'|page({ slug: ev.slug }) }}">
+                    <img src="{{ ev.cover ?: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500' }}" alt="{{ ev.title }}">
+                    <div>
+                        <h3 class="mb-1">{{ ev.title }}</h3>
+                        <p class="mb-2">{{ ev.teaser ?: ev.description|raw|striptags|slice(0, 160) ~ (ev.description and ev.description|length > 160 ? '…' : '') }}</p>
+                        <div class="small text-muted">
+                            <span class="me-3"><i class="bi bi-calendar-event me-1"></i><span class="event-date">{{ ev.prettyDate|raw }}</span></span>
+                            {% if ev.location_name %}
+                                <span><i class="bi bi-geo-alt me-1"></i>{{ ev.location_name }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">No upcoming events at this time. Please check back soon.</div>
+        {% endif %}
+    </div>
+</section>

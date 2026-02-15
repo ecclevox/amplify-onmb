@@ -1,0 +1,71 @@
+uuid: site-our-story-page
+handle: Site\OurStoryPage
+name: Our Story Page
+type: single
+
+navigation:
+  label: Our Story Page
+  icon: icon-newspaper-o
+  order: 225
+
+fields:
+  intro_title:
+    label: Intro Title
+    type: text
+    span: left
+    comment: Optional heading above the intro paragraph.
+  intro_body:
+    label: Intro Body
+    type: richeditor
+    size: large
+    comment: Introductory copy below the hero.
+
+  archive_title:
+    label: Archive Title
+    type: text
+    span: left
+    default: Past ONMB Our Story Publications.
+
+  issues:
+    label: Issues
+    type: repeater
+    prompt: Add Issue
+    titleFrom: item_title
+    form:
+      fields:
+        item_title:
+          label: Title
+          type: text
+          span: left
+        item_url:
+          label: URL
+          type: text
+          span: right
+        item_new_tab:
+          label: Open in new tab
+          type: checkbox
+          default: true
+          span: left
+        item_date:
+          label: Date Label
+          type: text
+          span: right
+          comment: e.g., July 8, 2024
+        item_image:
+          label: Image
+          type: fileupload
+          mode: image
+          span: left
+
+  cta_text:
+    label: CTA Text (Optional)
+    type: text
+    span: left
+  cta_url:
+    label: CTA URL (Optional)
+    type: text
+    span: right
+  cta_new_tab:
+    label: Open CTA in new tab
+    type: checkbox
+    default: false

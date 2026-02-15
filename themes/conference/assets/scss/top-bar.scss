@@ -1,0 +1,27 @@
+.top-bar {
+
+  color: $black;
+  font-size: 0.8rem;
+  padding: 0.75rem 0;
+
+  .shout {
+    color: $brand-alt2;
+    font-weight: $fontplain-medium-fw
+  }
+
+  .shout a,
+  .label {
+    font-weight: 900;
+    color: $brand-alt2;
+  }
+
+  .label {
+    text-transform: uppercase;
+  }
+
+  @include media-breakpoint-up(lg) {
+    .flex-nowrap {
+      min-width: 10rem;
+    }
+  }
+}

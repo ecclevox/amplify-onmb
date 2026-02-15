@@ -1,0 +1,100 @@
+##
+description = "Default layout"
+
+[resources]
+scss[] = "app.scss"
+js[] = "app.js"
+==
+
+function onStart() {
+$this['brand'] = \Ecclevox\Amplify\Models\BrandSettings::instance();
+$this['yell'] = \Ecclevox\Amplify\Models\YellSettings::instance();
+
+$this->page->blackStart = true;
+}
+
+==
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ this.page.meta_description }}">
+    <meta name="title" content="{{ this.page.meta_title }}">
+    <title>{{ this.page.meta_title ?: placeholder('pageTitle') }}</title>
+    <link href="{{ 'assets/css/vendor.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/theme.css'|theme }}" rel="stylesheet">
+    {% styles %}
+    {% partial 'site/head/head-scripts' %}
+
+</head>
+<body class="{{ 'page-'~this.page.id }}">
+
+<!-- Header -->
+{#<header id="layout-header">#}
+{#    {% partial 'site/header' %}#}
+{#</header>#}
+
+{#{% partial 'site/flash-messages' %}#}
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center ">
+            {% if yell.yellNow %}
+                <div class="shout">
+                    {{ yell.text|raw }}
+                    <span class="label">News:</span> The 2025 Convention will be held in April!
+                    {% if yell.link and yell.button %}
+                        <a href="{{ yell.link }}">{{ yell.button }}</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+            <div class="d-flex flex-row flex-nowrap justify-content-between {% if not yell.yellNow %} ms-auto {% endif %}">
+                <a href="#" class="nav-link">Find a Church</a>
+                <a href="#" class="nav-link">Donate</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg sticky-top sps sps--abv py-0" data-sps-offset="100">
+    <div class="container">
+        <a class="navbar-brand" href="{{ 'index'|page }}">
+            <img src="{{ brand.alt_logo.path|resize(200) }}" alt="{{ brand.church_name }}" class="h-100 w-auto" />
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                {% partial 'site/nav-links' %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero has-shout">
+    <div class="container">
+        <h1 class="text-uppercase">ALL Of Us. EVERYDAY.<br>FOR KING JESUS.</h1>
+        <p>
+            <span>ONMB exists to glorify God</span> by multiplying disciples of Jesus Christ through our member churches by Facilitating Collaboration, Providing Accountability and Encouraging Blessing.
+        </p>
+        <a href="#" class="btn btn-primary">Get Started</a>
+    </div>
+</section>
+
+<!-- Content -->
+<section id="layout-content">
+    {% page %}
+</section>
+{% partial 'site/footer' %}
+
+</body>
+</html>
+{#        #}
